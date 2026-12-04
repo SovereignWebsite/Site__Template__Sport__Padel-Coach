@@ -92,3 +92,4 @@ html[data-design] .topbar .brand{font-size:max(1rem,0px)!important}
 html[data-design] :where(.heat-label,.col-h small,.slot b,.ladder b,.week .rail span){font-size:max(1rem,0px)!important}
 html[data-design] .topbar .lang button,html[data-design] .ghm{font-size:1rem!important}
 html[data-design] .principles i,html[data-design] .hero .where{font-size:max(1rem,0px)!important}
+@media (max-width:1400px){.notice .dpick .dp-now{display:none}}

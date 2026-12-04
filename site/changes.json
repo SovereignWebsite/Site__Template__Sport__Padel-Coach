@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "58c885c",
+   "subject": "Club Poster review fixes: amber selected rung, 22ch headlines, centred intros"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "7fb29cd",
    "subject": "Club Poster: its own layout (poster hero, flat colour blocks, centred type, asymmetric crops); axis label nudge"
   },

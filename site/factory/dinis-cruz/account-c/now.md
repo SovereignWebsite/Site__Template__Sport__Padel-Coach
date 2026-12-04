@@ -46,3 +46,6 @@ Order for the rest: 2 Algarve Light, 1 Matchday, 5 Night Session.
 
 ## 2026-12-04 Club Poster review (design.c, v0.1.19), three fixes
 Selected level rung is a solid amber panel with ink text; headlines run to 22ch (2 to 3 lines on desktop); lab and day intros centred under the subhead (max 40rem); the level heading spans the full width. Programme colours are shared data colours: axe checks their white text at 4.5:1 and passes in light and dark.
+
+## 2026-12-04 Algarve Light layout (design 2) shipped for review
+Editorial: full-height photograph with the name large at bottom left (two lines, serif, italic surname); one centred reading column of 42rem; full-bleed photographs one per row with magazine captions under them; the court lab is a thin-ruled card on cream (no dark band) with ink labels; result card and footer on cream. Wide components (programmes, week, court lab) break out to 68rem. Also, for all pages from 600 px: the top notice is one short line (it now says the Portuguese is unchecked), the full text stays in More on phones and for screen readers; the bar is about 110 px on desktop (was 186).
