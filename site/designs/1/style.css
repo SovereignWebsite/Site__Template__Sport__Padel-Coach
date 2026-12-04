@@ -62,7 +62,7 @@ h2{font-weight:800;font-size:clamp(2.2rem,6vw,3.6rem);line-height:.95}
 .md-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;min-height:min(72svh,640px)!important;padding:0!important}
 .md-bug{display:grid;grid-template-rows:1fr auto;background:var(--bug)}
 .md-score{padding:clamp(24px,4vw,56px) clamp(20px,3vw,44px);display:grid;gap:14px;align-content:center;border-left:10px solid var(--sun)}
-.md-name{margin:0;font-weight:800;line-height:.8;font-size:clamp(4.6rem,11.5vw,9.4rem);display:grid}
+.md-name{margin:0;font-weight:800;line-height:1.06;font-size:clamp(4.6rem,11.5vw,9.4rem);display:grid}
 .md-name span{display:block;color:#fff}.md-name span+span{color:var(--sun)}
 .md-score .lede{font-size:clamp(1.2rem,2vw,1.6rem);font-weight:500;max-width:28ch;color:#fff}
 .md-score .where{color:var(--sun);opacity:1}
@@ -111,3 +111,4 @@ html[data-design="1"] .week-list>div[hidden]{display:block!important}
  .week-list .row button{grid-template-columns:minmax(0,1fr);gap:2px}
  .week-list .row b,.week-list .row span:not(.fx-meta),.week-list .row .fx-meta{grid-column:1;grid-row:auto}
 }
+.hero .md-name span{color:#fff}.hero .md-name span+span{color:var(--sun)}

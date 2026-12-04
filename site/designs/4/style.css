@@ -120,7 +120,7 @@ main>section:nth-child(2){--bg:#12316b}
 .hero{background:var(--blue);color:#fff;padding-block:0}
 .hero::after{display:none}
 .cp-wrap{display:grid!important;grid-template-columns:1fr!important;min-height:0!important;padding-block:clamp(28px,5vw,64px)!important;gap:clamp(16px,3vw,36px);justify-items:center;text-align:center}
-.cp-name{margin:0;display:grid;justify-items:center;font-weight:900;text-transform:uppercase;line-height:.74;letter-spacing:-.01em;font-size:clamp(5.6rem,27vw,21rem)}
+.cp-name{margin:0;display:grid;justify-items:center;font-weight:900;text-transform:uppercase;line-height:1.04;letter-spacing:-.01em;font-size:clamp(5.6rem,27vw,21rem)}
 .cp-name span{display:block;color:#fff}.cp-name span+span{color:var(--amber)}
 .cp-photo{margin:0;width:min(100%,46rem);justify-self:center;transform:rotate(-2deg)}
 .cp-photo img{position:static!important;display:block;width:100%;height:auto;clip-path:polygon(0 7%,100% 0,95% 100%,4% 93%);filter:none}
@@ -128,7 +128,7 @@ main>section:nth-child(2){--bg:#12316b}
 .cp-text .lede{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:600;max-width:none;color:#fff}
 .cp-text .where{color:#fff;opacity:1;font-size:1rem}
 @media (min-width:900px){.cp-wrap{grid-template-columns:1.1fr 1fr!important;grid-template-areas:"name name" "photo text";align-items:center}
- .cp-name{grid-area:name;flex-direction:row;display:flex;gap:.2em;justify-content:center;line-height:.8;font-size:clamp(7rem,15.5vw,16rem)}
+ .cp-name{grid-area:name;flex-direction:row;display:flex;gap:.2em;justify-content:center;line-height:.95;font-size:clamp(7rem,15.5vw,16rem)}
  .cp-photo{grid-area:photo;justify-self:end}.cp-text{grid-area:text;justify-items:start;text-align:left}}
 
 /* Review (design.c, 4 Dec): selected rung is a solid amber panel; headlines run to 22ch; lab intro centred */
@@ -144,3 +144,4 @@ main>section .lab-head>p,main>section .day>p{max-width:40rem;text-align:center;m
  main>section .finder>div:first-child>.ladder{grid-column:1}
  main>section .finder>.qs{grid-column:2}
 }
+.hero .cp-name span{color:#fff}.hero .cp-name span+span{color:var(--amber)}

@@ -70,7 +70,8 @@ function nightSession(h) {
   </div>
 </section>`;
   return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero)
-    .replace('<div class="week-list" id="weekList" role="group"', '<div class="week-list" id="weekList" tabindex="0" role="region"');
+    .replace('<div class="week-list" id="weekList" role="group"', '<div class="week-list" id="weekList" tabindex="0" role="region"')
+    .replace('data-t-label="show_prog" id="chips"></div>', 'data-t-label="show_prog" id="chips"></div><div class="ns-weekctl"><button type="button" class="ns-prev" data-t-label="week_prev"><span aria-hidden="true">&#8249;</span></button><button type="button" class="ns-next" data-t-label="week_next"><span aria-hidden="true">&#8250;</span></button></div>');
 }
 
 export const LAYOUTS = { 1: matchday, 3: courtLines, 4: clubPoster, 5: nightSession };

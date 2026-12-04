@@ -54,7 +54,7 @@ footer .foot-links a{color:#f2f4f0}
 .ns-cone{position:absolute;inset:0 auto 0 0;width:min(70%,56rem);background:linear-gradient(180deg,rgba(255,255,226,.30) 0%,rgba(255,255,226,.09) 62%,rgba(255,255,226,0) 100%);clip-path:polygon(22% 0,36% 0,82% 100%,0 100%);pointer-events:none}
 .ns-wrap{position:relative;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:center!important;min-height:min(78svh,660px)!important;padding-block:clamp(28px,5vw,64px)!important;gap:clamp(20px,4vw,56px)}
 .ns-copy{display:grid;gap:16px;justify-items:start}
-.ns-name{margin:0;font-weight:900;line-height:.8;font-size:clamp(5rem,13vw,10.5rem);display:grid;color:#f2f4f0}
+.ns-name{margin:0;font-weight:900;line-height:1.1;font-size:clamp(5rem,13vw,10.5rem);display:grid;color:#f2f4f0}
 .ns-name span{display:block}.ns-name span+span{color:var(--sun)}
 .ns-copy .lede{font-size:clamp(1.2rem,2vw,1.6rem);max-width:28ch;color:#f2f4f0}
 .ns-copy .where{color:var(--sun);opacity:1}
@@ -81,3 +81,13 @@ html[data-design="5"] .week-list>div{flex:0 0 min(82%,19rem);scroll-snap-align:s
 .week-list .row .fx-meta{display:block;color:var(--muted);font-size:1rem}
 .week-list .row button[aria-pressed="true"]{outline:3px solid var(--sun);outline-offset:1px}
 .week-list .row button.dim{opacity:.4}
+
+/* Review (design.c): scroller cue on desktop */
+.ns-weekctl{display:flex;gap:8px}
+.ns-weekctl button{min-width:44px;min-height:44px;border:2px solid var(--sun);background:transparent;color:var(--sun);font:800 1.6rem/1 var(--display);border-radius:2px;cursor:pointer}
+.ns-weekctl button:hover{background:var(--sun);color:#07090c}
+.ns-weekctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:761px){html[data-design="5"] .week-list[data-end="false"]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}}
+@media (max-width:760px){.ns-weekctl{display:none}}
+.week-head{align-items:center}
+.hero .ns-name span{color:#f2f4f0}.hero .ns-name span+span{color:var(--sun)}

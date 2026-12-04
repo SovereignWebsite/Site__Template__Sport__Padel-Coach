@@ -479,6 +479,14 @@
   "md_live": {
    "en": "Live",
    "pt": "Ao vivo"
+  },
+  "week_prev": {
+   "en": "Earlier days",
+   "pt": "Dias anteriores"
+  },
+  "week_next": {
+   "en": "Later days",
+   "pt": "Dias seguintes"
   }
  },
  "philosophy": [

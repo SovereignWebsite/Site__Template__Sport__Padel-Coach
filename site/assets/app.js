@@ -188,6 +188,11 @@ document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("cli
 $("#motion").addEventListener("click", () => { setMotion(!motionOff); play(); });
 document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; document.querySelectorAll(".family-credit[open], .dpick details[open], .nmore[open]").forEach((d) => { d.removeAttribute("open"); const s = d.querySelector("summary"); if (s) s.focus(); }); });
 const wide = matchMedia("(min-width:600px)"); const syncNotice = () => { const d = document.querySelector(".nmore"); if (!d) return; if (wide.matches) d.setAttribute("open", ""); else d.removeAttribute("open"); }; syncNotice(); wide.addEventListener("change", syncNotice);
+const wlEl = $("#weekList");
+const wlEnd = () => { if (wlEl) wlEl.dataset.end = String(wlEl.scrollLeft + wlEl.clientWidth >= wlEl.scrollWidth - 4); };
+if (wlEl) { wlEl.addEventListener("scroll", wlEnd, { passive: true }); addEventListener("resize", wlEnd); }
+document.querySelectorAll(".ns-prev, .ns-next").forEach((b) => b.addEventListener("click", () => { const card = wlEl.querySelector(":scope > div"); const step = (card ? card.getBoundingClientRect().width : 280) + 12; wlEl.scrollBy({ left: b.classList.contains("ns-next") ? step : -step, behavior: motionOff ? "auto" : "smooth" }); }));
 renderAll();
+wlEnd();
 fetch("/version.json").then((r) => r.ok ? r.json() : null).then((v) => { if (v && v.version) $("#ver").textContent = v.version + (v.commit ? " · " + v.commit : ""); }).catch(() => {});
 })();

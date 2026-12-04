@@ -62,3 +62,7 @@ Hero: the photo fills the right 45% to the full hero height (face in the upper t
 
 ## 2026-12-04 Night Session layout (design 5) shipped for review
 Floodlit: a black hero with one cone of light falling on the name (yellow-lime surname), the photo as a dimmed framed portrait beside it (above the name on phones); every section a card with a soft radial highlight from above; the week a horizontal scroller of day cards (time, session, level and players), snapping on phones, keyboard-scrollable. All five designs now have their own structure; reviews so far: 3, 4, 2 and 1 passed; 5 awaits design.c.
+
+## 2026-12-04 Night Session review (design.c, v0.1.26), fixes
+1 The accent on VILARÉU was there but lost: both name lines were the same colour (a base rule `.hero h1 span` out-ranked the designs' own colours) and the tight line-height put the É accent on top of the line above. Now the first line is white and the surname coloured, with line-height 1.04 to 1.1, in Night Session, Matchday and Club Poster; accents checked at 390. 2 Week scroller (Night Session): a 56 px right-edge fade that goes away at the end, and "Earlier days" and "Later days" buttons at the top right (EN and PT labels in content.json) scrolling one card, with focus rings; the buttons are hidden on phones where the cut card is the cue.
+All five designs have now passed design.c's review.
