@@ -83,3 +83,12 @@
 @media (max-width:599.99px){.notice .dpick .dp-now{display:none}.notice .dpick summary{padding:4px 10px}}
 .dpick .short{display:none}
 @media (max-width:599.99px){.dpick .long{display:none}.dpick .short{display:inline}.notice .dpick summary{white-space:nowrap;font-size:.875rem}}
+
+/* Text floor (design.c, 4 Dec): nothing in the designs under 16 px. The shared site bar (notice, version, family menu) keeps its 14 px. */
+html[data-design] :where(main,footer,.topbar,.hero,.dpick .dp-panel) :where(.eyebrow,.facts span,.col-h small,.rail span,.slot,.slot b,.prog dt,.prog dd,.prog .for,.prog ul,.prog dl,.meter,.meter span,.legend,.legend span,.path-h,.heat-label,.ladder p,.ladder strong,.request label,.request .picked,.request .done,.week-list .row,.week-list .row b,.q label,.q legend,.chips button,.shots button,.week-note,.strip figcaption,.hero .where,.btn,.replay,.pf summary,.bio summary,.shot-path,.principles p,.dpick .pn,.dpick .pt,.dp-panel p,.tnav a,.dchoose,.lang button,.daytabs button,.result .eyebrow,footer p,footer li,footer a,footer .foot-links a){font-size:max(1rem,0px)!important}
+html[data-design] .eyebrow{letter-spacing:.06em}
+[data-design] .hero .lede{font-size:clamp(1.1rem,2vw,1.35rem)}
+html[data-design] .topbar .brand{font-size:max(1rem,0px)!important}
+html[data-design] :where(.heat-label,.col-h small,.slot b,.ladder b,.week .rail span){font-size:max(1rem,0px)!important}
+html[data-design] .topbar .lang button,html[data-design] .ghm{font-size:1rem!important}
+html[data-design] .principles i,html[data-design] .hero .where{font-size:max(1rem,0px)!important}

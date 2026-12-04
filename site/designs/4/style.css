@@ -14,7 +14,10 @@ html[lang^="en"] h2[data-pt]::after{content:attr(data-pt) / "";display:block;mar
 html[lang^="pt"] h2[data-en]::after{content:attr(data-en) / "";display:block;margin-top:.35em;font-size:.42em;font-stretch:125%;font-weight:600;line-height:1.2;text-transform:none;color:var(--orange-ink)}
 .lab h2::after{color:var(--sun)!important}
 /* The tile border along the top of every section */
-main>section{background-image:url("/designs/4/tile.svg");background-repeat:repeat-x;background-size:28px 28px;padding-top:calc(clamp(56px,8vw,96px) + 12px)}
+main>section{padding-top:0}
+/* The tile band is a divider between posters, with 24 px clear above and below, never behind text. */
+main>section::before{content:"";display:block;height:28px;margin:24px 0;background:url("/designs/4/tile.svg") repeat-x 0 0/28px 28px}
+main>section:first-child::before{margin-top:0}
 .topbar{border-bottom:4px solid var(--court)}
 .topbar .brand{font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:.02em}
 .hero{background:var(--court)}
@@ -53,3 +56,9 @@ h2,.hero h1,.shot-card h3,.result h3{font-stretch:62%!important}
 .week-list .row button{border-radius:0;border:2px solid var(--ink);border-left:8px solid var(--c)}
 .week-list h3{font-weight:900;text-transform:uppercase}
 @media (max-width:420px){.topbar .brand{font-stretch:100%!important;font-size:.95rem}}
+
+/* Labels over a picture sit on a solid chip in the poster's ink colour, never on the pattern. */
+.strip figcaption{position:absolute;left:8px;right:auto;bottom:8px;width:max-content;max-width:calc(100% - 16px);padding:.3em .6em;background:var(--ink);color:var(--ground);font-weight:700}
+/* One-line bar on phones: the wide capitals do not fit beside the language switch at 16 px. */
+@media (max-width:560px){.topbar .brand{text-transform:none;letter-spacing:0;font-stretch:100%!important;white-space:nowrap}.topbar .lang button{padding:6px 8px}}
+@media (max-width:380px){.topbar .lang button{padding:6px 4px}.topbar .wrap{gap:2px;padding-inline:8px}.ghm{min-width:36px!important}}

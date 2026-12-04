@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "466b8a5",
+   "subject": "Phone bar: one row with the chooser at the right, notice detail, motion and version one tap away"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "0c90006",
    "subject": "Record current conductor.c and design.c sessions"
   },

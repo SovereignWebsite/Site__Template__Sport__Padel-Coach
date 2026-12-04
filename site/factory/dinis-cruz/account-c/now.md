@@ -29,3 +29,7 @@ Fixed (all five designs and the live page, check.sh passes):
 - The form has an optional contact field (demo only, nothing sent).
 - Small text: a 14 px floor on the labels, mono captions and slot times.
 Not fixed, for design.c and the owner: the five designs still read as skins of one page and 1 and 3 are near twins (a real fix is different layouts, not colours); text under 16 px remains in the designs' own CSS (14 px floor only); Club Poster labels over the tile bands; the chooser button is still below a three-line notice on phones.
+
+## 2026-12-04 design.c's fix spec (session_01Kw9UwDW2Fr5V1kErtGd4Te; material)
+Done: (4) phone bar is one row (DEMO, "Fictional · draft", More, SW, Designs): chooser top at 4 px, bar 52 px; Pause motion and the version moved into More on phones (kept inline from 600 px up; the full notice is also in the page for screen readers); in the designs the picker sits in that row. (2) nothing in the designs under 16 px (measured at 390 and 1366: 0 text nodes under 16 px outside the shared chrome); chrome floor 14 px (notice, version, family menu, Pause motion). (3) Club Poster: tile band is a divider with 24 px clear above and below, never behind text; photo captions sit on a solid ink chip; top bar fits one line at 360 and 390 px.
+Next, one design at a time, starting with Court Lines: (1) five layouts, not five skins. This needs per-design markup in site/designs/build.mjs, not CSS alone. Not started.

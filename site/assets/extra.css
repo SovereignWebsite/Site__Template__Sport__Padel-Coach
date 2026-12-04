@@ -54,7 +54,7 @@ footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 .gh{font-weight:600;text-decoration:none}.ghm{display:none}
 @media (max-width:640px){.ghm{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:1rem;flex:none}.dchoose{margin-left:0}}
 @media (max-width:420px){.ghm{min-width:40px}}
-@media (max-width:420px){.topbar .wrap{gap:4px;padding-inline:10px}.topbar .brand{font-size:.85rem}.dchoose{padding:0 8px;font-size:.8rem}.topbar .lang button{padding:6px 6px;font-size:.75rem}.ghm{min-width:36px}}
+@media (max-width:420px){.topbar .wrap{gap:4px;padding-inline:10px}.topbar .brand{font-size:.85rem}.dchoose{padding:0 8px;font-size:.8rem}.topbar .lang button{padding:6px 6px;font-size:.875rem}.ghm{min-width:36px}}
 
 /* Review fixes (design.b, 4 Dec): short notice, motion control, compact phone page, 14 px floor, Esc handled in app.js */
 .notice .wrap{align-items:center}.nmore{display:inline}.nmore summary{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer;color:#f7c56a;font-weight:600}
