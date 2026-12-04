@@ -107,3 +107,7 @@ html[data-design="1"] .week-list>div[hidden]{display:block!important}
 .md-lower{grid-column:1/-1;grid-row:2;justify-content:flex-start}
 @media (max-width:760px){.md-wrap{grid-template-columns:1fr!important;grid-template-rows:auto auto auto;min-height:0!important}.md-photo{grid-column:1;grid-row:1;order:0;aspect-ratio:4/3}.md-bug{grid-row:2}.md-lower{grid-row:3}}
 @media (min-width:1200px){html[data-design="1"] .week-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1200px){
+ .week-list .row button{grid-template-columns:minmax(0,1fr);gap:2px}
+ .week-list .row b,.week-list .row span:not(.fx-meta),.week-list .row .fx-meta{grid-column:1;grid-row:auto}
+}

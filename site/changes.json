@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "02a2040",
+   "subject": "Matchday review fixes: full-height photo, centred score bug, lower third under both, meta line breaks, 4-column fixtures"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "ec93f7f",
    "subject": "Matchday: its own broadcast layout (score bug hero, TV-framed court lab, fixture list week)"
   },
