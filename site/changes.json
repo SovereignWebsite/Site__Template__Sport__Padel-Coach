@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "27faa61",
+   "subject": "Name: a little more room above the surname so the accent clears the line above"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "25aacae",
    "subject": "Night Session review: visible accents on the name (and in Matchday and Club Poster), week scroller fade and buttons"
   },
