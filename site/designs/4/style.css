@@ -14,7 +14,6 @@ html[lang^="en"] h2[data-pt]::after{content:attr(data-pt) / "";display:block;mar
 html[lang^="pt"] h2[data-en]::after{content:attr(data-en) / "";display:block;margin-top:.35em;font-size:.42em;font-stretch:125%;font-weight:600;line-height:1.2;text-transform:none;color:var(--orange-ink)}
 .lab h2::after{color:var(--sun)!important}
 /* The tile border along the top of every section */
-main>section{padding-top:0}
 /* The tile band is a divider between posters, with 24 px clear above and below, never behind text. */
 main>section::before{content:"";display:block;height:28px;margin:24px 0;background:url("/designs/4/tile.svg") repeat-x 0 0/28px 28px}
 main>section:first-child::before{margin-top:0}
@@ -62,3 +61,72 @@ h2,.hero h1,.shot-card h3,.result h3{font-stretch:62%!important}
 /* One-line bar on phones: the wide capitals do not fit beside the language switch at 16 px. */
 @media (max-width:560px){.topbar .brand{text-transform:none;letter-spacing:0;font-stretch:100%!important;white-space:nowrap}.topbar .lang button{padding:6px 8px}}
 @media (max-width:380px){.topbar .lang button{padding:6px 4px}.topbar .wrap{gap:2px;padding-inline:8px}.ghm{min-width:36px!important}}
+
+/* ===== Layout: stacked posters (design.c brief, 4 Dec; layout by padel-coach.c) =====
+   Each section is a full-width block of one flat colour with centred type. The tile band is a divider strip between posters. */
+:root[data-design]{--cream:#fff7e8;--blue:#1f4fa3;--amber:#f4a300;--red:#b3261e;--inkp:#10233f}
+@media (prefers-color-scheme:dark){:root[data-design]:not([data-theme="light"]){--cream:#0c1424}}
+:root[data-design][data-theme="dark"]{--cream:#0c1424}
+main>section{--bg:var(--cream);--fg:var(--inkp);background:var(--bg);color:var(--fg);padding-block:0 clamp(40px,7vw,88px)}
+main>section:nth-child(2){--bg:#12316b;--fg:#fff}
+main>section:nth-child(3){--bg:var(--amber);--fg:var(--inkp)}
+main>section:nth-child(5){--bg:var(--red);--fg:#fff}
+main>section:nth-child(6){--bg:var(--blue);--fg:#fff}
+@media (prefers-color-scheme:dark){:root[data-design]:not([data-theme="light"]) main>section:is(:nth-child(1),:nth-child(4)){--fg:#f5ecd8}}
+:root[data-design][data-theme="dark"] main>section:is(:nth-child(1),:nth-child(4)){--fg:#f5ecd8}
+main>section{--ink:var(--fg);--muted:var(--fg);--line:color-mix(in srgb,var(--fg) 40%,transparent);--orange-ink:var(--fg)}
+main>section::before{content:"";display:block;height:76px;margin:0 0 clamp(24px,4vw,44px);background:url("/designs/4/tile.svg") repeat-x 0 24px/28px 28px,var(--cream)}
+/* panels keep their own white ground and dark ink */
+.prog,.request,.q,.result,.week,.week-list .row button,.ladder,.daytabs button,.court-frame,.strip figure{--ink:#10233f;--muted:#3b4a63;--line:#c9bda4;color:#10233f}
+.prog,.request,.q,.week,.week-list .row button,.ladder div{background:#fff}
+.ladder div.on{background:var(--blue);color:#fff}
+.ladder b{color:var(--blue)}.ladder div.on b{color:var(--sun)}
+.daytabs button[aria-pressed="true"]{background:var(--inkp);color:#fff}
+.result{background:#fff7e8;color:var(--inkp);box-shadow:8px 8px 0 var(--amber)}
+.result a{color:var(--blue)}.result .eyebrow{color:var(--red)}
+.slot b{color:inherit}
+/* centred type */
+main>section :where(.eyebrow,h2){text-align:center}
+main>section .about>div:first-child,main>section .lab-head>div,main>section .day>div,main>section .week-head>div,main>section .finder>div:first-child{justify-items:center;text-align:center}
+main>section .week-head{justify-content:center}.chips{justify-content:center}
+h2{font-size:clamp(3.2rem,11vw,7.5rem)}
+.eyebrow{color:var(--fg)}
+.lab h2::after,html[lang^="en"] h2[data-pt]::after,html[lang^="pt"] h2[data-en]::after{color:inherit!important;opacity:.9}
+.lab{--bg:var(--blue)}
+main>section:nth-child(2){--bg:#12316b}
+.lab-head p,.shot-card p,.legend,.meter,.shot-path{color:#fff}
+.court-frame{background:#0b2350}
+.shot-card h3{color:var(--amber)}
+.shots button{color:#fff;border-color:#fff}.shots button[aria-pressed="true"]{background:var(--amber);color:var(--inkp);border-color:var(--amber)}
+.replay{color:var(--amber);border-color:var(--amber)}
+.principles{border-top-color:var(--fg)}.principles i{color:var(--fg)}
+.facts span{border-color:var(--fg);color:var(--fg)}
+.bio summary,.pf summary{color:var(--fg)}
+.pf summary{color:#10233f}
+.week-note,.day p,.week-head+*,.bio p,.principles p{color:var(--fg)}
+.chips button{background:#fff;color:#10233f}
+.daytabs button{background:#fff;color:#10233f}
+.request input,.request select{background:#fff;color:#10233f}
+.finder .qs .result p{color:var(--inkp)}
+.hero .btn-ghost{border:3px solid #fff;color:#fff;background:transparent}
+/* asymmetric photo crops */
+.strip figure{border:0;overflow:visible}
+.strip figure:nth-child(1) img{clip-path:polygon(0 0,100% 9%,100% 100%,0 100%)}
+.strip figure:nth-child(2) img{clip-path:polygon(0 6%,100% 0,100% 100%,0 100%)}
+.strip figure:nth-child(3) img{clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.strip figure:nth-child(4) img{clip-path:polygon(0 0,100% 7%,100% 100%,0 94%)}
+.strip figure{background:none}
+/* hero poster */
+.hero{background:var(--blue);color:#fff;padding-block:0}
+.hero::after{display:none}
+.cp-wrap{display:grid!important;grid-template-columns:1fr!important;min-height:0!important;padding-block:clamp(28px,5vw,64px)!important;gap:clamp(16px,3vw,36px);justify-items:center;text-align:center}
+.cp-name{margin:0;display:grid;justify-items:center;font-weight:900;text-transform:uppercase;line-height:.74;letter-spacing:-.01em;font-size:clamp(5.6rem,27vw,21rem)}
+.cp-name span{display:block;color:#fff}.cp-name span+span{color:var(--amber)}
+.cp-photo{margin:0;width:min(100%,46rem);justify-self:center;transform:rotate(-2deg)}
+.cp-photo img{position:static!important;display:block;width:100%;height:auto;clip-path:polygon(0 7%,100% 0,95% 100%,4% 93%);filter:none}
+.cp-text{display:grid;gap:14px;justify-items:center;max-width:36rem}
+.cp-text .lede{font-size:clamp(1.4rem,3vw,2.2rem);font-weight:600;max-width:none;color:#fff}
+.cp-text .where{color:#fff;opacity:1;font-size:1rem}
+@media (min-width:900px){.cp-wrap{grid-template-columns:1.1fr 1fr!important;grid-template-areas:"name name" "photo text";align-items:center}
+ .cp-name{grid-area:name;flex-direction:row;display:flex;gap:.2em;justify-content:center;line-height:.8;font-size:clamp(7rem,15.5vw,16rem)}
+ .cp-photo{grid-area:photo;justify-self:end}.cp-text{grid-area:text;justify-items:start;text-align:left}}

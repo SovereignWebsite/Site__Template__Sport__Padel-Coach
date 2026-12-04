@@ -39,3 +39,7 @@ Per-design markup lives in site/designs/layouts.mjs (applied by build.mjs): desi
 
 ## 2026-12-04 Court Lines review (design.c, v0.1.17), six fixes
 1 Week: non-linear time axis (midday heat squeezed to a band), 88 px per hour, to 22:00, session boxes sized from content (min-height 128 px), 16 px text; applies to the live page and all designs. 2 Court-lab labels in court blue at full opacity, opponent legend dot outlined. 3 Hero: name knocks out the centre line; CTAs in the lower-right service box; the empty right-hand strip is the doubles alley and is left as drawn. 4 Phone: meta line full width under the name. 5 Muted text darkened to #2b3f60 (about 10:1). 6 Selected level uses court blue.
+
+## 2026-12-04 Club Poster layout (design 4) shipped for review
+Stacked posters: the hero is a blue poster with the name set huge and a tilted, asymmetric photo crop; each section is a full-width block of one flat colour (cream, deep blue, amber, cream, red, blue) with centred display type; the tile band is a divider strip between posters with 24 px clear above and below, never behind text; photo crops are asymmetric; panels keep a white ground and dark ink. Markup in site/designs/layouts.mjs (clubPoster). Also: week axis label nudged 8 px off the header rule (design.c's nit).
+Order for the rest: 2 Algarve Light, 1 Matchday, 5 Night Session.

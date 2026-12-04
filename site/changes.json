@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "a037a7a",
+   "subject": "Court Lines review fixes: week sized from content, readable court labels, hero line knockout and CTAs in the court, phone meta line, darker muted text, court-blue level"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "6d2f573",
    "subject": "Court Lines: its own layout (court hero, line grid, numbered rail, week as court boxes); per-design markup in layouts.mjs"
   },

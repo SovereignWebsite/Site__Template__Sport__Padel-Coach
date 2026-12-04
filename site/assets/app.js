@@ -45,7 +45,7 @@ function week() {
   grid.append(el("div", { class: "col-h", style: "border-left:0" }, "&nbsp;"));
   Object.keys(C.days).forEach((d) => grid.append(el("div", { class: "col-h" }, `${d}<small>${L(C.days[d]).toUpperCase()}</small>`)));
   const rail = el("div", { class: "rail", style: `height:${H}px` });
-  [7, 9, 11, 17, 19, 21].forEach((h) => rail.append(el("span", { style: `top:${y(h + ":00")}px` }, `${pad(h)}:00`)));
+  [7, 9, 11, 17, 19, 21].forEach((h) => rail.append(el("span", { style: `top:${y(h + ":00") + (h === START ? 8 : 0)}px` }, `${pad(h)}:00`)));
   grid.append(rail);
   Object.entries(C.week).forEach(([d, list]) => {
     const c = el("div", { class: "day-col", style: `height:${H}px` });

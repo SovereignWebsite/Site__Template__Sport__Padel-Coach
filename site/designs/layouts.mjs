@@ -23,4 +23,18 @@ function courtLines(h) {
   return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero);
 }
 
-export const LAYOUTS = { 3: courtLines };
+// 4 Club Poster: stacked posters. The hero is a poster with the name set huge, and the photo is an asymmetric crop.
+function clubPoster(h) {
+  const img = h.match(/<section class="hero"[\s\S]*?(<img [^>]*>)/)[1];
+  const hero = `<section class="hero cp-hero" data-t-label="name">
+  <div class="wrap cp-wrap">
+    <h1 class="cp-name"><span>Tomás</span><span>Vilaréu</span></h1>
+    <figure class="cp-photo">${img}</figure>
+    <div class="cp-text"><p class="lede" data-t="tagline"></p><p class="where" data-t="where"></p>
+    <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div></div>
+  </div>
+</section>`;
+  return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero);
+}
+
+export const LAYOUTS = { 3: courtLines, 4: clubPoster };
