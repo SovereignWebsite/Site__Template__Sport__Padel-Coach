@@ -59,3 +59,6 @@ Remaining: Night Session (5), the admin area, the tour pages, the vault (waiting
 
 ## 2026-12-04 Matchday review (design.c, v0.1.23), fixes
 Hero: the photo fills the right 45% to the full hero height (face in the upper third), the score bug is centred, the yellow lower third runs under both, hero 608 px at 1280; the meta line keeps "EN / PT" together and breaks before "near" on phones (non-breaking spaces in the where key, EN and PT); the fixture list goes to 4 columns from 1200 px.
+
+## 2026-12-04 Night Session layout (design 5) shipped for review
+Floodlit: a black hero with one cone of light falling on the name (yellow-lime surname), the photo as a dimmed framed portrait beside it (above the name on phones); every section a card with a soft radial highlight from above; the week a horizontal scroller of day cards (time, session, level and players), snapping on phones, keyboard-scrollable. All five designs now have their own structure; reviews so far: 3, 4, 2 and 1 passed; 5 awaits design.c.

@@ -89,14 +89,16 @@
     <button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button>
   </div>
 </div></header>
-<section class="hero" data-t-label="name">
-  <img src="/assets/img/p1-960.webp" srcset="/assets/img/p1-480.webp 480w, /assets/img/p1-960.webp 960w, /assets/img/p1-1376.webp 1376w" sizes="100vw" data-t-alt="hero_alt" alt="" fetchpriority="high" width="1376" height="768">
-  <div class="wrap"><div class="hero-copy">
-    <h1>Tomás<span>Vilaréu</span></h1>
-    <p class="lede" data-t="tagline"></p>
-    <p class="where" data-t="where"></p>
-    <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
-  </div></div>
+<section class="hero ns-hero" data-t-label="name">
+  <div class="ns-cone" aria-hidden="true"></div>
+  <div class="wrap ns-wrap">
+    <div class="ns-copy">
+      <h1 class="ns-name"><span>Tomás</span><span>Vilaréu</span></h1>
+      <p class="lede" data-t="tagline"></p><p class="where" data-t="where"></p>
+      <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
+    </div>
+    <figure class="ns-photo"><img src="/assets/img/p1-960.webp" srcset="/assets/img/p1-480.webp 480w, /assets/img/p1-960.webp 960w, /assets/img/p1-1376.webp 1376w" sizes="100vw" data-t-alt="hero_alt" alt="" fetchpriority="high" width="1376" height="768"></figure>
+  </div>
 </section>
 <main id="main">
   <section><div class="wrap about">
@@ -155,7 +157,7 @@
   <section style="padding-top:0"><div class="wrap"><p class="eyebrow" data-t="prog_eyebrow"></p><h2 style="margin-top:12px" data-t="prog_h" data-en="Four ways onto court." data-pt="Quatro formas de entrar em campo."></h2><div class="progs" id="progs"></div></div></section>
   <section id="week" style="padding-top:0"><div class="wrap">
     <div class="week-head"><div style="display:grid;gap:12px"><p class="eyebrow" data-t="week_eyebrow"></p><h2 data-t="week_h" data-en="Mornings and evenings, never at midday." data-pt="Manhãs e fins de tarde, nunca ao meio-dia."></h2></div><div class="chips" role="group" data-t-label="show_prog" id="chips"></div></div>
-    <div class="week-list" id="weekList" role="group" data-t-label="week_list_label"></div>
+    <div class="week-list" id="weekList" tabindex="0" role="region" data-t-label="week_list_label"></div>
     <div class="week-scroll" tabindex="0" role="region" data-t-label="week_h"><div class="week" id="weekGrid"></div></div>
     <p class="week-note" data-t="week_note"></p>
     <div class="request" id="request">
