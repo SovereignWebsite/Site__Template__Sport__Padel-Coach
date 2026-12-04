@@ -45,9 +45,9 @@ function matchday(h) {
   <div class="wrap md-wrap">
     <div class="md-bug">
       <div class="md-score"><h1 class="md-name"><span>Tomás</span><span>Vilaréu</span></h1><p class="where" data-t="where"></p><p class="lede" data-t="tagline"></p></div>
-      <div class="md-lower cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
     </div>
     <figure class="md-photo">${img}</figure>
+    <div class="md-lower cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
   </div>
 </section>`;
   return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero)

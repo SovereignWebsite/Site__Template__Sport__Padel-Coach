@@ -56,3 +56,6 @@ Court-lab drawing now sits on cream with ink labels; only eyebrows and headings 
 ## 2026-12-04 Matchday layout (design 1) shipped for review
 Broadcast: the hero is a navy score bug (name, meta line, tagline) beside a tightly cropped photo, with the two buttons in a yellow lower-third bar (photo first on phones); the court lab is in a black-bezelled TV frame with a red "Live" label (words from content.json: md_live); the week is a fixture list: a card per day, each row time, session, level and places, with tabular figures. Navy and yellow stay with this design. Markup in site/designs/layouts.mjs (matchday); the week rows carry level and places for every design (shown only here and hidden elsewhere).
 Remaining: Night Session (5), the admin area, the tour pages, the vault (waiting for Dinis's word in my session).
+
+## 2026-12-04 Matchday review (design.c, v0.1.23), fixes
+Hero: the photo fills the right 45% to the full hero height (face in the upper third), the score bug is centred, the yellow lower third runs under both, hero 608 px at 1280; the meta line keeps "EN / PT" together and breaks before "near" on phones (non-breaking spaces in the where key, EN and PT); the fixture list goes to 4 columns from 1200 px.
