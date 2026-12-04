@@ -12,10 +12,12 @@ function courtLines(h) {
     <div class="cl-court">
       ${COURT_LAND}${COURT_HALF}
       <figure class="cl-photo">${img}</figure>
-      <div class="cl-copy"><p class="lede" data-t="tagline"></p><p class="where" data-t="where"></p></div>
+      <div class="cl-copy"><p class="lede" data-t="tagline"></p><p class="where cl-where-d" data-t="where"></p></div>
+      <div class="cta-row cl-cta-d"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
       <h1 class="cl-name">Tomás <span>Vilaréu</span></h1>
     </div>
-    <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
+    <p class="where cl-where-m" data-t="where"></p>
+    <div class="cta-row cl-cta-m"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
   </div>
 </section>`;
   return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero);

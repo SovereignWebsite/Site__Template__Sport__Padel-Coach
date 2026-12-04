@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "6d2f573",
+   "subject": "Court Lines: its own layout (court hero, line grid, numbered rail, week as court boxes); per-design markup in layouts.mjs"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "3e63375",
    "subject": "Designs: 16 px text floor, Club Poster bands as dividers and caption chips, picker in the phone notice row"
   },

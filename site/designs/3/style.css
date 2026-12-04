@@ -2,7 +2,7 @@
    White ground, court blue lines, orange the only accent. The hero is the court from above with the photo in one service box
    and the name along the baseline; every section sits on a visible 12-column line grid with its number in a left rail;
    the week is drawn as the court's boxes. Space Grotesk and IBM Plex Mono. */
-:root[data-design]{--surface:#1b4f9c;--ground:#ffffff;--panel:#ffffff;--ink:#0d2448;--muted:#3f5577;--line:#c3d1e6;--frame:#1b4f9c;--court:#1b4f9c;--court-deep:#1b4f9c;
+:root[data-design]{--surface:#1b4f9c;--ground:#ffffff;--panel:#ffffff;--ink:#0d2448;--muted:#2b3f60;--line:#c3d1e6;--frame:#1b4f9c;--court:#1b4f9c;--court-deep:#1b4f9c;
   --orange:#e8742a;--orange-ink:#1b4f9c;--accent-ink:#b8510f;--sun:#e8742a;--chalk:#fff;
   --p1:#1b4f9c;--p2:#3a74c4;--p3:#b8510f;--p4:#4a5f82;
   --display:"Space Grotesk",system-ui,sans-serif;--body:"Space Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
@@ -30,10 +30,14 @@ h2{font-weight:700;font-size:clamp(2rem,5vw,3.2rem)}
 .cl-copy{position:absolute;left:52.5%;width:31%;top:3%;display:grid;gap:12px;align-content:start}
 .cl-copy .lede{font-size:clamp(1.1rem,2vw,1.6rem);max-width:none;font-weight:500;color:var(--ink)}
 .cl-copy .where{color:var(--muted);opacity:1;font-size:1rem}
-.cl-name{position:absolute;left:2.5%;right:2.5%;bottom:3%;margin:0;font-weight:700;text-transform:none;letter-spacing:-.04em;font-size:clamp(3rem,9.6vw,8.6rem);line-height:.9;color:var(--ink);white-space:nowrap}
+.cl-name{position:absolute;left:2.5%;bottom:3%;margin:0;width:max-content;max-width:95%;background:var(--ground);padding:0 .1em;z-index:1;font-weight:700;text-transform:none;letter-spacing:-.04em;font-size:clamp(3rem,9.6vw,8.6rem);line-height:.9;color:var(--ink);white-space:nowrap}
 .hero .cl-name span{display:inline;color:var(--accent-ink)}
-.cl-wrap .cta-row{margin-top:20px}
+.cl-cta-d{position:absolute;left:52.5%;width:31%;bottom:55%;margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cl-cta-d{bottom:auto;top:56%}
+.cl-where-m,.cl-cta-m{display:none}
+.cl-wrap .cl-cta-m{margin-top:20px}
 @media (max-width:760px){
+ .cl-cta-d,.cl-where-d{display:none}.cl-where-m{display:block;margin:14px 0 0;color:var(--muted);font-size:1rem}.cl-cta-m{display:flex;margin-top:16px}
  .cl-court{aspect-ratio:1/1}
  .cl-land{display:none}.cl-half{display:block}
  .cl-photo{left:0;width:50%;top:0;height:69.5%;padding:2.5%}
@@ -101,3 +105,15 @@ main>section>.wrap>*{position:relative}
 /* Footer: white with a court line, not a dark band */
 footer{background:var(--panel);color:var(--ink);border-top:2px solid var(--frame)}
 footer .foot-links a,footer a{color:var(--ink)}
+
+/* Review (design.c, 4 Dec): readable court-lab labels, outlined opponents, court-blue selected rung, week in court boxes */
+#courtSvg text{fill:var(--frame)!important;opacity:1}
+#courtSvg #players circle[fill="#f1f6f4"]{fill:#fff;stroke:var(--frame);stroke-width:1.2}
+.legend circle[fill="#f1f6f4"]{fill:#fff;stroke:var(--frame);stroke-width:2}
+.ladder div.on{background:var(--frame);color:#fff}
+:root[data-design][data-theme="dark"] .ladder div.on{color:#06142b}
+@media (prefers-color-scheme:dark){:root[data-design]:not([data-theme="light"]) .ladder div.on{color:#06142b}}
+.ladder div.on b{color:inherit}
+.slot{padding:8px 8px;line-height:1.3}
+.slot b{display:block}
+#courtSvg g[font-size],#courtSvg g[font-size] text{opacity:1!important}

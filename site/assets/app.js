@@ -36,20 +36,23 @@ function about() {
   });
 }
 function week() {
-  const START = 7, END = 21, H = 520;
-  const y = (t) => { const [h, m] = t.split(":").map(Number); return ((h + m / 60 - START) / (END - START)) * H; };
+  // The time axis is not linear: sessions are mornings and evenings, so the empty midday heat zone is squeezed to a band.
+  const START = 7, S = 88, HA = 11.5, HB = 17, HH = 44;
+  const hr = (t) => { const [h, m] = t.split(":").map(Number); return h + m / 60; };
+  const y = (t) => { const v = hr(t); if (v <= HA) return (v - START) * S; if (v <= HB) return (HA - START) * S + (v - HA) / (HB - HA) * HH; return (HA - START) * S + HH + (v - HB) * S; };
+  const H = Math.round(y("22:00"));
   const grid = $("#weekGrid"); grid.innerHTML = ""; const slots = [];
   grid.append(el("div", { class: "col-h", style: "border-left:0" }, "&nbsp;"));
   Object.keys(C.days).forEach((d) => grid.append(el("div", { class: "col-h" }, `${d}<small>${L(C.days[d]).toUpperCase()}</small>`)));
   const rail = el("div", { class: "rail", style: `height:${H}px` });
-  for (let h = START; h <= END; h += 2) rail.append(el("span", { style: `top:${y(h + ":00")}px` }, `${pad(h)}:00`));
+  [7, 9, 11, 17, 19, 21].forEach((h) => rail.append(el("span", { style: `top:${y(h + ":00")}px` }, `${pad(h)}:00`)));
   grid.append(rail);
   Object.entries(C.week).forEach(([d, list]) => {
-    const c = el("div", { class: "day-col" });
+    const c = el("div", { class: "day-col", style: `height:${H}px` });
     c.append(el("div", { class: "heat", style: `top:${y("11:30")}px;height:${y("17:00") - y("11:30")}px` }));
     list.forEach(({ time: t, programme: id }) => {
       const p = C.programmes[id], end = progEnd(t, id);
-      const b = el("button", { type: "button", class: "slot" + (shown.has(id) ? "" : " dim"), style: `--c:${col(id)};top:${y(t)}px;height:${Math.max(y(end) - y(t), 44)}px`, "aria-pressed": String(!!(picked && picked.d === d && picked.t === t)), "data-p": id, "aria-label": `${L(C.days[d])} ${t} ${T("to")} ${end}, ${L(p.title)}` }, `<b>${t} ${T("to")} ${end}</b>${L(p.title)}`);
+      const b = el("button", { type: "button", class: "slot" + (shown.has(id) ? "" : " dim"), style: `--c:${col(id)};top:${y(t)}px;min-height:${Math.max(y(end) - y(t), 128)}px`, "aria-pressed": String(!!(picked && picked.d === d && picked.t === t)), "data-p": id, "aria-label": `${L(C.days[d])} ${t} ${T("to")} ${end}, ${L(p.title)}` }, `<b>${t} ${T("to")} ${end}</b>${L(p.title)}`);
       b.addEventListener("click", () => { picked = { d, t, id }; week(); pickedText(); $("#done").hidden = true; });
       slots.push(b); c.append(b);
     });
@@ -70,7 +73,7 @@ function week() {
     });
     sec.append(ul); wl.append(sec);
   });
-  grid.append(el("div", { class: "heat-label", style: `top:${y("11:30") + 60}px` }, T("heat")));
+  grid.append(el("div", { class: "heat-label", style: `top:${y("11:30") + 68}px` }, T("heat")));
   $("#chips").innerHTML = "";
   Object.entries(C.programmes).forEach(([id, p]) => {
     const b = el("button", { type: "button", "aria-pressed": String(shown.has(id)), style: `--c:${col(id)}` }, `<i></i>${L(p.title)}`);
