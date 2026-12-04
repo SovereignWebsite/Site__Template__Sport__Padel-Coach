@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "25aacae",
+   "subject": "Night Session review: visible accents on the name (and in Matchday and Club Poster), week scroller fade and buttons"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "85d4bd6",
    "subject": "Portuguese meta line may wrap after the comma so the hero never overflows at 360 px"
   },

@@ -112,3 +112,4 @@ html[data-design="1"] .week-list>div[hidden]{display:block!important}
  .week-list .row b,.week-list .row span:not(.fx-meta),.week-list .row .fx-meta{grid-column:1;grid-row:auto}
 }
 .hero .md-name span{color:#fff}.hero .md-name span+span{color:var(--sun)}
+.hero .md-name span+span{margin-top:.04em}

@@ -145,3 +145,4 @@ main>section .lab-head>p,main>section .day>p{max-width:40rem;text-align:center;m
  main>section .finder>.qs{grid-column:2}
 }
 .hero .cp-name span{color:#fff}.hero .cp-name span+span{color:var(--amber)}
+.hero .cp-name span+span{margin-top:.06em}

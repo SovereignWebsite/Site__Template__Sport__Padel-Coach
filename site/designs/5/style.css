@@ -91,3 +91,4 @@ html[data-design="5"] .week-list>div{flex:0 0 min(82%,19rem);scroll-snap-align:s
 @media (max-width:760px){.ns-weekctl{display:none}}
 .week-head{align-items:center}
 .hero .ns-name span{color:#f2f4f0}.hero .ns-name span+span{color:var(--sun)}
+.hero .ns-name span+span{margin-top:.06em}
