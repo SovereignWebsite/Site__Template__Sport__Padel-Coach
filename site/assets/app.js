@@ -183,6 +183,7 @@ function renderAll() { statics(); setMotion(motionOff); about(); levelOptions();
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("tv-lang", lang); } catch (e) {} renderAll(); }));
 $("#motion").addEventListener("click", () => { setMotion(!motionOff); play(); });
 document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; document.querySelectorAll(".family-credit[open], .dpick details[open], .nmore[open]").forEach((d) => { d.removeAttribute("open"); const s = d.querySelector("summary"); if (s) s.focus(); }); });
+const wide = matchMedia("(min-width:600px)"); const syncNotice = () => { const d = document.querySelector(".nmore"); if (!d) return; if (wide.matches) d.setAttribute("open", ""); else d.removeAttribute("open"); }; syncNotice(); wide.addEventListener("change", syncNotice);
 renderAll();
 fetch("/version.json").then((r) => r.ok ? r.json() : null).then((v) => { if (v && v.version) $("#ver").textContent = v.version + (v.commit ? " · " + v.commit : ""); }).catch(() => {});
 })();

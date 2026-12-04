@@ -3,6 +3,16 @@
  "repository": "https://github.com/SovereignWebsite/Site__Template__Sport__Padel-Coach",
  "changes": [
   {
+   "date": "2026-12-04",
+   "commit": "0c90006",
+   "subject": "Record current conductor.c and design.c sessions"
+  },
+  {
+   "date": "2026-12-04",
+   "commit": "e470fc1",
+   "subject": "Review round 1 fixes: Esc, motion control, shorter phone pages, chooser current card and side-by-side, contact field, text floor"
+  },
+  {
    "date": "2026-12-01",
    "commit": "5941c0f",
    "subject": "Seed 1 files from SovereignWebsite__IaC (org-apply)"

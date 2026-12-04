@@ -83,3 +83,25 @@ footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
  .q{padding:12px}.qs{gap:10px}.q legend{margin-bottom:6px}
 }
 .strip:focus-visible{outline:3px solid var(--orange)}
+
+/* Phone bar (design.c, 4 Dec): one row, chooser at the right, the rest one tap away */
+.notice{position:relative}.nphone{display:none}.dchoose.dn{display:none}
+.nbody{display:contents}.nmore summary{display:none}
+.family-credit,.family-credit summary{font-size:.875rem}.family-credit summary{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:599.99px){
+ .notice .tdraft,.notice .nshort{display:none}.nphone{display:inline;font-size:.875rem}
+ .notice .wrap{flex-wrap:nowrap;padding-block:4px;gap:8px;align-items:center;padding-right:0}
+ .nmore summary{display:inline-flex}
+ .nmore .nbody{display:none;position:absolute;left:0;right:0;top:100%;background:#0e2a2c;padding:12px 16px 14px;z-index:60;border-bottom:1px solid rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+ .nmore[open] .nbody{display:block}.nmore[open]{flex-basis:auto}
+ .nmore .verbar{margin-top:10px}
+ .dchoose.dn{display:inline-flex;margin-left:auto;background:#f3f5f2;color:#0e2a2c;border-color:#f3f5f2;min-height:44px}
+ .topbar .dchoose{display:none}.topbar .ghm{margin-left:auto}
+ .family-credit{top:.1rem}
+}
+@media (max-width:599.99px){
+ .family-credit{top:4px;right:98px;--family-right:98px}
+ .family-credit summary{font-size:0;min-width:44px;justify-content:center}
+ .family-credit summary::before{content:"SW" / "";font-size:.875rem;font-weight:600}
+ .family-credit ul{right:-90px}
+}

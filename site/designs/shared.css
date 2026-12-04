@@ -72,3 +72,14 @@
 .chooser .sbs{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}
 .compare-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(16rem,1fr);gap:12px;overflow-x:auto;padding:6px 2px 14px;margin-top:20px}
 .compare-row figure{margin:0}.compare-row img{width:100%;height:auto;border-radius:8px;display:block;background:var(--line)}.compare-row figcaption{font-weight:700;margin-top:6px}
+
+/* The picker now lives in the notice row, at the right (design.c, 4 Dec) */
+.notice .dpick{background:none;border:0;margin-left:auto;position:static}
+.notice .dpick .wrap{padding:0;max-width:none;margin:0}
+.notice .dpick details{position:static}
+.notice .dpick summary{color:#f3f5f2;border-color:#f3f5f2;background:transparent}
+.notice .dpick .dp-now{color:#cfe2de}
+.notice .dpick .dp-panel{right:16px;top:100%;margin-top:4px;z-index:80}
+@media (max-width:599.99px){.notice .dpick .dp-now{display:none}.notice .dpick summary{padding:4px 10px}}
+.dpick .short{display:none}
+@media (max-width:599.99px){.dpick .long{display:none}.dpick .short{display:inline}.notice .dpick summary{white-space:nowrap;font-size:.875rem}}

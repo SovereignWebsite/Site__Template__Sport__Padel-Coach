@@ -18,14 +18,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 
 // Picker words: from content.json when padel-coach.c has added the keys (then they switch language with the page);
 // until then, the English placeholders below, with no data-t, so the page script never blanks them.
-const KEYS = { choose: 'design_choose', intro: 'design_intro', compare: 'design_compare', live: 'design_live' };
-const FALLBACK = { choose: 'Choose a design', intro: 'Five designs for the same coach, the same words and the same court lab.', compare: 'Compare them', live: 'See the live page' };
+const KEYS = { choose: 'design_choose', intro: 'design_intro', compare: 'design_compare', live: 'design_live', short: 'design_short' };
+const FALLBACK = { choose: 'Choose a design', intro: 'Five designs for the same coach, the same words and the same court lab.', compare: 'Compare them', live: 'See the live page', short: 'Designs' };
 const w = (k) => content.ui[KEYS[k]] ? `<span data-t="${KEYS[k]}">${esc(content.ui[KEYS[k]].en)}</span>` : `<span lang="en">${FALLBACK[k]}</span>`;
 const dname = (d) => content.ui[`design_n${d.n}`] ? `<span data-t="design_n${d.n}">${esc(content.ui[`design_n${d.n}`].en)}</span>` : `<span lang="en">${d.name}</span>`;
 function picker(cur) {
   const cards = DESIGNS.map((d) => `<li><a href="/designs/${d.n}/"${d.n === cur ? ' aria-current="page"' : ''}><img src="/designs/${d.n}/thumb.webp" alt="" width="240" height="150" loading="lazy"><span class="pn">${d.n}. ${dname(d)}</span></a></li>`).join('');
   const now = DESIGNS.find((d) => d.n === cur);
-  return `<nav class="dpick" aria-label="Choose a design"><div class="wrap"><details><summary>${w('choose')}<span class="dp-now">${now.n} ${dname(now)}</span></summary><div class="dp-panel"><p>${w('intro')} <a href="/designs/">${w('compare')}</a> <a href="/">${w('live')}</a></p><ul>${cards}</ul></div></details></div></nav>`;
+  return `<nav class="dpick" aria-label="Choose a design"><div class="wrap"><details><summary><span class="long">${w('choose')}</span><span class="short">${w('short')}</span><span class="dp-now">${now.n} ${dname(now)}</span></summary><div class="dp-panel"><p>${w('intro')} <a href="/designs/">${w('compare')}</a> <a href="/">${w('live')}</a></p><ul>${cards}</ul></div></details></div></nav>`;
 }
 
 // Headings carry both languages as data, so a design can show the other language beside them (design 4).
@@ -44,7 +44,7 @@ for (const d of DESIGNS) {
   h = h.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n<meta name="robots" content="noindex">`);
   h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   h = h.replace('<link rel="stylesheet" href="/assets/extra.css">', `<link rel="stylesheet" href="/assets/extra.css">\n<link rel="stylesheet" href="/designs/shared.css">\n<link rel="stylesheet" href="/designs/${d.n}/style.css">`);
-  h = h.replace('</aside>', `</aside>\n${picker(d.n)}`);
+  h = h.replace(/<a class="dchoose dn"[\s\S]*?<\/a>/, picker(d.n));
   h = bilingual(h);
   mkdirSync(`${ROOT}/designs/${d.n}`, { recursive: true });
   writeFileSync(`${ROOT}/designs/${d.n}/index.html`, h);
