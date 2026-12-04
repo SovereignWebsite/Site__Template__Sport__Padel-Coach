@@ -16,6 +16,7 @@ let motionOff = reduce; try { if (localStorage.getItem("tv-motion") === "off") m
 function setMotion(off) { motionOff = off; document.documentElement.dataset.motion = off ? "off" : "on"; const b = $("#motion"); b.textContent = T(off ? "motion_play" : "motion_pause"); b.setAttribute("aria-pressed", String(off)); try { localStorage.setItem("tv-motion", off ? "off" : "on"); } catch (e) {} }
 let picked = null, current = G.shots && Object.keys(G.shots)[0], raf = 0;
 const shown = new Set(Object.keys(C.programmes));
+const lvText = (p) => (L(p.levels) === "Qualquer" || L(p.levels) === "Any") ? T("p_any") : L(p.levels);
 const progEnd = (t, id) => { const [h, m] = t.split(":").map(Number), e = h * 60 + m + C.programmes[id].minutes; return `${pad(Math.floor(e / 60))}:${pad(e % 60)}`; };
 
 function statics() {
@@ -67,7 +68,7 @@ function week() {
     const sec = el("div", d === dayShown ? {} : { hidden: "" }, `<h3>${L(C.days[d])}</h3>`); const ul = el("ul");
     list.forEach(({ time: t, programme: id }) => {
       const p = C.programmes[id], end = progEnd(t, id); const li = el("li", { class: "row", style: `--c:${col(id)}` });
-      const b = el("button", { type: "button", class: shown.has(id) ? "" : "dim", "aria-pressed": String(!!(picked && picked.d === d && picked.t === t)) }, `<i aria-hidden="true"></i><b>${t} ${T("to")} ${end}</b><span>${L(p.title)}</span>`);
+      const b = el("button", { type: "button", class: shown.has(id) ? "" : "dim", "aria-pressed": String(!!(picked && picked.d === d && picked.t === t)) }, `<i aria-hidden="true"></i><b>${t} ${T("to")} ${end}</b><span>${L(p.title)}</span><span class="fx-meta">${T("p_levels")} ${lvText(p)} · ${L(p.group)} ${T("p_players")}</span>`);
       b.addEventListener("click", () => { picked = { d, t, id }; week(); pickedText(); $("#done").hidden = true; });
       li.append(b); ul.append(li);
     });

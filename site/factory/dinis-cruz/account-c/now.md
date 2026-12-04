@@ -52,3 +52,7 @@ Editorial: full-height photograph with the name large at bottom left (two lines,
 
 ## 2026-12-04 Algarve Light review (design.c, v0.1.21), fixes
 Court-lab drawing now sits on cream with ink labels; only eyebrows and headings are centred (running text, chips and links are left in the 42rem column); hero tagline is 24 px at 1280 over a soft dark scrim at the lower left; the top-bar gap before the family menu is wider; the chooser stays on the second row on desktop (design.c's answer). Photos 3 and 4 do load on scroll at 1280 (checked: all four strip images complete with width).
+
+## 2026-12-04 Matchday layout (design 1) shipped for review
+Broadcast: the hero is a navy score bug (name, meta line, tagline) beside a tightly cropped photo, with the two buttons in a yellow lower-third bar (photo first on phones); the court lab is in a black-bezelled TV frame with a red "Live" label (words from content.json: md_live); the week is a fixture list: a card per day, each row time, session, level and places, with tabular figures. Navy and yellow stay with this design. Markup in site/designs/layouts.mjs (matchday); the week rows carry level and places for every design (shown only here and hidden elsewhere).
+Remaining: Night Session (5), the admin area, the tour pages, the vault (waiting for Dinis's word in my session).

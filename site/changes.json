@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "4d13245",
+   "subject": "Algarve Light review fixes: cream court lab, left-aligned running text, hero scrim and tagline size, wider top-bar gap"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "93feb2c",
    "subject": "Algarve Light: its own editorial layout; shorter desktop notice that still flags the unchecked Portuguese"
   },

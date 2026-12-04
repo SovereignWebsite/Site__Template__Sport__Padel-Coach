@@ -89,14 +89,14 @@
     <button type="button" data-lang="pt" lang="pt" aria-pressed="false">Português</button>
   </div>
 </div></header>
-<section class="hero" data-t-label="name">
-  <img src="/assets/img/p1-960.webp" srcset="/assets/img/p1-480.webp 480w, /assets/img/p1-960.webp 960w, /assets/img/p1-1376.webp 1376w" sizes="100vw" data-t-alt="hero_alt" alt="" fetchpriority="high" width="1376" height="768">
-  <div class="wrap"><div class="hero-copy">
-    <h1>Tomás<span>Vilaréu</span></h1>
-    <p class="lede" data-t="tagline"></p>
-    <p class="where" data-t="where"></p>
-    <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
-  </div></div>
+<section class="hero md-hero" data-t-label="name">
+  <div class="wrap md-wrap">
+    <div class="md-bug">
+      <div class="md-score"><h1 class="md-name"><span>Tomás</span><span>Vilaréu</span></h1><p class="where" data-t="where"></p><p class="lede" data-t="tagline"></p></div>
+      <div class="md-lower cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
+    </div>
+    <figure class="md-photo"><img src="/assets/img/p1-960.webp" srcset="/assets/img/p1-480.webp 480w, /assets/img/p1-960.webp 960w, /assets/img/p1-1376.webp 1376w" sizes="100vw" data-t-alt="hero_alt" alt="" fetchpriority="high" width="1376" height="768"></figure>
+  </div>
 </section>
 <main id="main">
   <section><div class="wrap about">
@@ -110,7 +110,7 @@
     <div class="lab-head"><div style="display:grid;gap:12px"><p class="eyebrow" data-t="lab_eyebrow"></p><h2 data-t="lab_h" data-en="Four shots Tomás teaches, played out on the court." data-pt="Quatro pancadas que o Tomás ensina, jogadas no court."></h2></div><p data-t="lab_p"></p></div>
     <div class="shots" role="group" data-t-label="choose_shot" id="shotBtns"></div>
     <div class="court-box">
-      <div class="court-frame">
+      <div class="court-frame"><span class="md-onair" data-t="md_live"></span>
         <svg id="courtSvg" viewBox="0 0 224 124" role="img" aria-labelledby="courtTitle">
           <title id="courtTitle"></title>
           <defs><pattern id="mesh" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0L2 2M2 0L0 2" stroke="#9fc9c3" stroke-width=".18" opacity=".55"/></pattern></defs>

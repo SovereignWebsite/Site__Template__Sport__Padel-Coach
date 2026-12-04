@@ -475,6 +475,10 @@
   "notice_phone": {
    "en": "Fictional · draft",
    "pt": "Fictício · rascunho"
+  },
+  "md_live": {
+   "en": "Live",
+   "pt": "Ao vivo"
   }
  },
  "philosophy": [

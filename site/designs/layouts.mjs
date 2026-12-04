@@ -37,4 +37,21 @@ function clubPoster(h) {
   return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero);
 }
 
-export const LAYOUTS = { 3: courtLines, 4: clubPoster };
+// 1 Matchday: a broadcast. The hero is a score bug beside a tightly cropped photo, with the buttons in a lower-third bar;
+// the court lab frame carries a live-style label.
+function matchday(h) {
+  const img = h.match(/<section class="hero"[\s\S]*?(<img [^>]*>)/)[1];
+  const hero = `<section class="hero md-hero" data-t-label="name">
+  <div class="wrap md-wrap">
+    <div class="md-bug">
+      <div class="md-score"><h1 class="md-name"><span>Tomás</span><span>Vilaréu</span></h1><p class="where" data-t="where"></p><p class="lede" data-t="tagline"></p></div>
+      <div class="md-lower cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
+    </div>
+    <figure class="md-photo">${img}</figure>
+  </div>
+</section>`;
+  return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero)
+    .replace('<div class="court-frame">', '<div class="court-frame"><span class="md-onair" data-t="md_live"></span>');
+}
+
+export const LAYOUTS = { 1: matchday, 3: courtLines, 4: clubPoster };
