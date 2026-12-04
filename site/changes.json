@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "7fb29cd",
+   "subject": "Club Poster: its own layout (poster hero, flat colour blocks, centred type, asymmetric crops); axis label nudge"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "a037a7a",
    "subject": "Court Lines review fixes: week sized from content, readable court labels, hero line knockout and CTAs in the court, phone meta line, darker muted text, court-blue level"
   },

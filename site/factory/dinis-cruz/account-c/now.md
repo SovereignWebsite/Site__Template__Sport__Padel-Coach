@@ -43,3 +43,6 @@ Per-design markup lives in site/designs/layouts.mjs (applied by build.mjs): desi
 ## 2026-12-04 Club Poster layout (design 4) shipped for review
 Stacked posters: the hero is a blue poster with the name set huge and a tilted, asymmetric photo crop; each section is a full-width block of one flat colour (cream, deep blue, amber, cream, red, blue) with centred display type; the tile band is a divider strip between posters with 24 px clear above and below, never behind text; photo crops are asymmetric; panels keep a white ground and dark ink. Markup in site/designs/layouts.mjs (clubPoster). Also: week axis label nudged 8 px off the header rule (design.c's nit).
 Order for the rest: 2 Algarve Light, 1 Matchday, 5 Night Session.
+
+## 2026-12-04 Club Poster review (design.c, v0.1.19), three fixes
+Selected level rung is a solid amber panel with ink text; headlines run to 22ch (2 to 3 lines on desktop); lab and day intros centred under the subhead (max 40rem); the level heading spans the full width. Programme colours are shared data colours: axe checks their white text at 4.5:1 and passes in light and dark.

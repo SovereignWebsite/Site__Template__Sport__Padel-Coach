@@ -130,3 +130,17 @@ main>section:nth-child(2){--bg:#12316b}
 @media (min-width:900px){.cp-wrap{grid-template-columns:1.1fr 1fr!important;grid-template-areas:"name name" "photo text";align-items:center}
  .cp-name{grid-area:name;flex-direction:row;display:flex;gap:.2em;justify-content:center;line-height:.8;font-size:clamp(7rem,15.5vw,16rem)}
  .cp-photo{grid-area:photo;justify-self:end}.cp-text{grid-area:text;justify-items:start;text-align:left}}
+
+/* Review (design.c, 4 Dec): selected rung is a solid amber panel; headlines run to 22ch; lab intro centred */
+.ladder div.on{background:var(--amber)!important;color:#10233f!important}
+.ladder div.on b,.ladder div.on p,.ladder div.on strong{color:#10233f!important}
+main>section h2{max-width:22ch;margin-inline:auto}
+main>section .lab-head,main>section .day{grid-template-columns:1fr!important;justify-items:center}
+main>section .lab-head>p,main>section .day>p{max-width:40rem;text-align:center;margin-inline:auto}
+@media (min-width:900px){
+ main>section .finder{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+ main>section .finder>div:first-child{display:contents}
+ main>section .finder>div:first-child>.eyebrow,main>section .finder>div:first-child>h2{grid-column:1/-1}
+ main>section .finder>div:first-child>.ladder{grid-column:1}
+ main>section .finder>.qs{grid-column:2}
+}
