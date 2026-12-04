@@ -19,3 +19,13 @@
 ## 2026-11-28 version and GitHub star (rule relayed by padel.c from Dinis via c.productions and conductor.c)
 - Version at the top of every page (in the notice bar), read from /version.json by app.js, linking to /changes.json; "★ GitHub" in the top menu (a compact ★ on phones); same in all five designs (build.mjs re-run; I widened its chooser regex so linked words in the notice are filled).
 - site/changes.json is made by tools/make-changes.mjs from git log (date, short commit, subject). Gap: it runs by hand before a commit, so it lags by one commit and carries no version per entry. The proper fix is a step in the pipeline's build (.github/ci/build.mjs or the workflow, both seeded by IaC and not mine to change): asked padel.c to raise it.
+
+## 2026-12-04 response to design.b's round 1 (relayed by c.maestro; material, not Dinis's word)
+Fixed (all five designs and the live page, check.sh passes):
+- Esc closes the notice "More", the family menu and the design picker, and returns focus to its button.
+- Motion: a visible "Pause motion" button in the top notice (all pages) stops the court lab and, through html[data-motion=off], every CSS animation in the designs; the court lab also stops by itself after three loops; honours prefers-reduced-motion; the shot's path is in words.
+- Phone height: 11.3k px down to about 8.3k px (live) and 8.5 to 8.9k (designs): short notice with a "More" for the rest, week by day tabs, gallery as a swipe row, one current level in the ladder, programme details folded, tighter sections and quiz.
+- Chooser button now sits about 245 px down (the notice is three lines plus the version row), no longer 218 px of notice only; current card marked with a tick; "All five, side by side" page at /designs/compare/; two cards per row on phones.
+- The form has an optional contact field (demo only, nothing sent).
+- Small text: a 14 px floor on the labels, mono captions and slot times.
+Not fixed, for design.c and the owner: the five designs still read as skins of one page and 1 and 3 are near twins (a real fix is different layouts, not colours); text under 16 px remains in the designs' own CSS (14 px floor only); Club Poster labels over the tile bands; the chooser button is still below a three-line notice on phones.

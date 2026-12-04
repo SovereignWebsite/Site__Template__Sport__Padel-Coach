@@ -56,13 +56,14 @@ let head = live.split('<body>')[0]
   .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${ORIGIN}/designs/">\n<meta name="robots" content="noindex">`)
   .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${ORIGIN}/designs/">`)
   .replace('<link rel="stylesheet" href="/assets/extra.css">', '<link rel="stylesheet" href="/assets/extra.css">\n<link rel="stylesheet" href="/designs/shared.css">');
-const notice = live.split('<body>')[1].split('</aside>')[0] + '</aside>';
+const notice = (live.split('<body>')[1].split('</aside>')[0] + '</aside>').replace(/<button type="button" id="motion"[^>]*><\/button>\s*/, '');
 const cards = DESIGNS.map((d) => `<li><a href="/designs/${d.n}/"><img src="/designs/${d.n}/shot.webp" alt="" width="720" height="450" loading="lazy"><h2>${d.n}. ${d.name} <span lang="pt-PT">${d.pt}</span></h2><p>${d.line}</p></a></li>`).join('\n');
-writeFileSync(`${ROOT}/designs/index.html`, `${head}<body class="chooser">\n${notice.replace(/<(span|a)([^>]*?) data-t="([a-z_0-9]+)">[^<]*<\/\1>/g, (m, t, a, k) => `<${t}${a}>${content.ui[k] ? content.ui[k].en : ''}</${t}>`)}
+writeFileSync(`${ROOT}/designs/index.html`, `${head}<body class="chooser">\n${notice.replace(/<(span|a|summary)([^>]*?) data-t="([a-z_0-9]+)">[^<]*<\/\1>/g, (m, t, a, k) => `<${t}${a}>${content.ui[k] ? content.ui[k].en : ''}</${t}>`)}
 <main id="main"><div class="wrap">
 <p class="eyebrow">Designs, by design.c</p>
 <h1>Five designs for one padel coach</h1>
 <p class="intro">The same words, the same week and the same court lab, in five directions. Each one works on a phone, in English and Portuguese, light and dark. Pick one to open it; the live page is at <a href="/">the home page</a>.</p>
+<a class="sbs" href="/designs/compare/">All five, side by side</a>
 <ul class="dgrid">
 ${cards}
 </ul>
@@ -70,4 +71,12 @@ ${cards}
 </body>
 </html>
 `);
-console.log('wrote 5 designs and the chooser');
+// All five side by side: the same real screenshots in one scrolling row.
+mkdirSync(`${ROOT}/designs/compare`, { recursive: true });
+const ch = readFileSync(`${ROOT}/designs/index.html`, 'utf8');
+const figs = DESIGNS.map((d) => `<figure><a href="/designs/${d.n}/"><img src="/designs/${d.n}/shot.webp" alt="${d.n}. ${d.name}" width="720" height="450" loading="lazy"></a><figcaption>${d.n}. ${d.name} <span lang="pt-PT">${d.pt}</span></figcaption></figure>`).join('');
+writeFileSync(`${ROOT}/designs/compare/index.html`, ch
+  .replace(/<title>[^<]*<\/title>/, '<title>All five designs, side by side (a fictional example)</title>')
+  .replace(new RegExp(ORIGIN.replace(/[.]/g, '\\.') + '/designs/(?=["<])', 'g'), `${ORIGIN}/designs/compare/`)
+  .replace(/<main id="main">[\s\S]*<\/main>/, `<main id="main"><div class="wrap"><p class="eyebrow">Designs, by design.c</p><h1>All five, side by side</h1><p class="intro">Real screenshots of the same page in five directions. Open one to see it live, or go back to <a href="/designs/">the chooser</a>.</p><div class="compare-row">${figs}</div></div></main>`));
+console.log('wrote 5 designs, the chooser and the side-by-side page');

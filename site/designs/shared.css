@@ -66,3 +66,9 @@
 [data-design] footer .foot-links a{display:inline-flex;align-items:center;min-height:32px;margin-right:0}
 @media (max-width:400px){[data-design] .topbar .wrap{flex-wrap:wrap}[data-design] .topbar .brand{white-space:normal}[data-design] .topbar .lang{margin-left:0}}
 .dpick .dp-panel p a{margin-left:.6rem}
+
+/* Chooser (keeper, 4 Dec review): two cards per row on phones, a marked current card, the side-by-side link */
+@media (max-width:639.99px){.chooser .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chooser .dgrid a{padding:8px}.chooser .dgrid h2{font-size:1.05rem}.chooser .dgrid p{display:none}}
+.chooser .sbs{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;text-decoration:none}
+.compare-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(16rem,1fr);gap:12px;overflow-x:auto;padding:6px 2px 14px;margin-top:20px}
+.compare-row figure{margin:0}.compare-row img{width:100%;height:auto;border-radius:8px;display:block;background:var(--line)}.compare-row figcaption{font-weight:700;margin-top:6px}

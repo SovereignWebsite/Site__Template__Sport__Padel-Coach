@@ -55,3 +55,31 @@ footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:640px){.ghm{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:auto;border:1px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;font-size:1rem;flex:none}.dchoose{margin-left:0}}
 @media (max-width:420px){.ghm{min-width:40px}}
 @media (max-width:420px){.topbar .wrap{gap:4px;padding-inline:10px}.topbar .brand{font-size:.85rem}.dchoose{padding:0 8px;font-size:.8rem}.topbar .lang button{padding:6px 6px;font-size:.75rem}.ghm{min-width:36px}}
+
+/* Review fixes (design.b, 4 Dec): short notice, motion control, compact phone page, 14 px floor, Esc handled in app.js */
+.notice .wrap{align-items:center}.nmore{display:inline}.nmore summary{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;cursor:pointer;color:#f7c56a;font-weight:600}
+.nmore[open]{display:block;flex-basis:100%}.nmore[open] summary{display:inline-flex}
+.motbtn{min-height:44px;padding:0 12px;background:transparent;color:#f3f5f2;border:1px solid currentColor;border-radius:999px;font:inherit;font-size:.875rem;cursor:pointer}
+.motbtn[aria-pressed="true"]{background:#f7c56a;color:#1c1503;border-color:#f7c56a}
+.verbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+[data-motion="off"] *,[data-motion="off"] *::before,[data-motion="off"] *::after{animation:none!important;transition:none!important;animation-timeline:auto!important}
+.pf summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--orange-ink)}.pf ul{margin-top:4px}
+.eyebrow,.facts span,.week .col-h small,.week .rail span,.slot b,.prog dt,.meter,.legend,.path-h,.week .heat-label,.ladder p,.request label,.week-list .row b,.notice .tag,.q label,.verbar{font-size:max(.875rem,var(--fs,.875rem))}
+.slot{font-size:.875rem}
+@media (max-width:639.99px){
+ section{padding-block:36px!important}
+ .ladder div:not(.on){display:none}.ladder{margin-top:12px}
+ .week-list{gap:10px}.week-list h3{font-size:1.25rem;margin:0 0 4px}.week-list ul{gap:4px}
+ .strip{gap:8px}.strip figure img{aspect-ratio:16/9}
+ .progs{gap:10px}.prog{padding:14px;gap:8px}
+ .day{margin-bottom:20px}
+}
+.dpick li a[aria-current=page]{position:relative}.dpick li a[aria-current=page] .pn::after{content:" \2713";font-weight:800}
+
+.daytabs{display:flex;gap:4px;flex-wrap:wrap}.daytabs button{flex:1 1 0;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;font-weight:600;font-size:.875rem}
+.daytabs button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+@media (max-width:639.99px){
+ .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}.strip figure{flex:0 0 82%;grid-column:auto!important;scroll-snap-align:start}
+ .q{padding:12px}.qs{gap:10px}.q legend{margin-bottom:6px}
+}
+.strip:focus-visible{outline:3px solid var(--orange)}

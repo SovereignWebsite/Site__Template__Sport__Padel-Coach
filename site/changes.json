@@ -3,6 +3,26 @@
  "repository": "https://github.com/SovereignWebsite/Site__Template__Sport__Padel-Coach",
  "changes": [
   {
+   "date": "2026-12-01",
+   "commit": "5941c0f",
+   "subject": "Seed 1 files from SovereignWebsite__IaC (org-apply)"
+  },
+  {
+   "date": "2026-11-28",
+   "commit": "9b6833c",
+   "subject": "Record media desk route (higgsfield.c); no OpenRouter calls by this keeper"
+  },
+  {
+   "date": "2026-11-28",
+   "commit": "cb528e7",
+   "subject": "Record new conductor.c session and vault sealing steps (not in use until Dinis says so)"
+  },
+  {
+   "date": "2026-11-28",
+   "commit": "d3765ca",
+   "subject": "Version at the top, link to changes.json, GitHub star in the top menu, in all five designs"
+  },
+  {
    "date": "2026-11-28",
    "commit": "ae94392",
    "subject": "Record vault route; vault not created pending Dinis's word in this session"

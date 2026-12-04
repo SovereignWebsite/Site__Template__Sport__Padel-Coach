@@ -12,6 +12,8 @@ const L = (o) => o[lang];
 const col = (id) => `var(--${id.toLowerCase()})`;
 const pad = (n) => String(n).padStart(2, "0");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let motionOff = reduce; try { if (localStorage.getItem("tv-motion") === "off") motionOff = true; } catch (e) {}
+function setMotion(off) { motionOff = off; document.documentElement.dataset.motion = off ? "off" : "on"; const b = $("#motion"); b.textContent = T(off ? "motion_play" : "motion_pause"); b.setAttribute("aria-pressed", String(off)); try { localStorage.setItem("tv-motion", off ? "off" : "on"); } catch (e) {} }
 let picked = null, current = G.shots && Object.keys(G.shots)[0], raf = 0;
 const shown = new Set(Object.keys(C.programmes));
 const progEnd = (t, id) => { const [h, m] = t.split(":").map(Number), e = h * 60 + m + C.programmes[id].minutes; return `${pad(Math.floor(e / 60))}:${pad(e % 60)}`; };
@@ -30,7 +32,7 @@ function about() {
   C.philosophy.forEach((x, i) => $("#principles").append(el("div", {}, `<i>${pad(i + 1)}</i><h3>${L(x.h)}</h3><p>${L(x.p)}</p>`)));
   $("#progs").innerHTML = "";
   Object.entries(C.programmes).forEach(([id, p]) => {
-    $("#progs").append(el("article", { class: "prog", style: `--c:${col(id)}` }, `<h3>${L(p.title)}</h3><p class="for">${L(p.for)}</p><dl><dt>${T("p_length")}</dt><dd>${p.minutes} ${T("p_min")}</dd><dt>${T("p_group")}</dt><dd>${L(p.group)} ${T("p_players")}</dd><dt>${T("p_levels")}</dt><dd>${L(p.levels) === "Qualquer" || L(p.levels) === "Any" ? T("p_any") : L(p.levels)}</dd></dl><ul>${L(p.focus).map((f) => `<li>${f}</li>`).join("")}</ul>`));
+    $("#progs").append(el("article", { class: "prog", style: `--c:${col(id)}` }, `<h3>${L(p.title)}</h3><p class="for">${L(p.for)}</p><dl><dt>${T("p_length")}</dt><dd>${p.minutes} ${T("p_min")}</dd><dt>${T("p_group")}</dt><dd>${L(p.group)} ${T("p_players")}</dd><dt>${T("p_levels")}</dt><dd>${L(p.levels) === "Qualquer" || L(p.levels) === "Any" ? T("p_any") : L(p.levels)}</dd></dl><details class="pf"${matchMedia("(min-width:760px)").matches ? " open" : ""}><summary>${T("prog_focus")}</summary><ul>${L(p.focus).map((f) => `<li>${f}</li>`).join("")}</ul></details>`));
   });
 }
 function week() {
@@ -54,8 +56,12 @@ function week() {
     grid.append(c);
   });
   const wl = $("#weekList"); wl.innerHTML = "";
+  if (!C.week[dayShown]) dayShown = Object.keys(C.week)[0];
+  const tabs = el("div", { class: "daytabs", role: "group", "aria-label": T("week_list_label") });
+  Object.keys(C.week).forEach((d) => { const t = el("button", { type: "button", "aria-pressed": String(d === dayShown) }, L(C.days[d]).slice(0, 3)); t.setAttribute("aria-label", L(C.days[d])); t.addEventListener("click", () => { dayShown = d; week(); }); tabs.append(t); });
+  wl.append(tabs);
   Object.entries(C.week).forEach(([d, list]) => {
-    const sec = el("div", {}, `<h3>${L(C.days[d])}</h3>`); const ul = el("ul");
+    const sec = el("div", d === dayShown ? {} : { hidden: "" }, `<h3>${L(C.days[d])}</h3>`); const ul = el("ul");
     list.forEach(({ time: t, programme: id }) => {
       const p = C.programmes[id], end = progEnd(t, id); const li = el("li", { class: "row", style: `--c:${col(id)}` });
       const b = el("button", { type: "button", class: shown.has(id) ? "" : "dim", "aria-pressed": String(!!(picked && picked.d === d && picked.t === t)) }, `<i aria-hidden="true"></i><b>${t} ${T("to")} ${end}</b><span>${L(p.title)}</span>`);
@@ -77,7 +83,7 @@ function pickedText() {
   const p = C.programmes[picked.id];
   $("#picked").innerHTML = `<strong>${L(C.days[picked.d])}, ${picked.t} ${T("to")} ${progEnd(picked.t, picked.id)}</strong><br>${T("picked", { prog: L(p.title), group: L(p.group), levels: L(p.levels) })}`;
 }
-let lvlSel = "3";
+let lvlSel = "3", dayShown = "Mon";
 function levelOptions() {
   const s = $("#rLevel"); const keep = s.value || lvlSel; s.innerHTML = "";
   C.levels.forEach((l, i) => s.append(el("option", { value: i + 1 }, `${i + 1}. ${L(l.name)}`))); s.value = keep;
@@ -148,7 +154,7 @@ function draw(s) {
   s.them.forEach(([x, yy]) => players.append(sv("circle", { cx: x, cy: yy, r: 4.2, fill: "#f1f6f4", stroke: "#0a3b3a", "stroke-width": ".5" })));
   s.path.forEach((sg) => { if (sg.bounce) { const p = sg.bounceAt ? seg(sg, sg.bounceAt) : sg.to; marks.append(cross(p[0], p[1])); } if (sg.glass) marks.append(cross(sg.to[0], sg.to[1])); });
   trail.setAttribute("d", pathD(s));
-  $("#shotName").textContent = L(cs.name); $("#shotKind").textContent = L(cs.kind); $("#shotText").textContent = L(cs.text); $("#shotPath").textContent = L(cs.path); $("#motionNote").hidden = !reduce;
+  $("#shotName").textContent = L(cs.name); $("#shotKind").textContent = L(cs.kind); $("#shotText").textContent = L(cs.text); $("#shotPath").textContent = L(cs.path); $("#motionNote").hidden = !motionOff;
   $("#mPace").style.width = s.pace + "%"; $("#mHeight").style.width = s.height + "%";
 }
 function place(x, yy, h) { ball.setAttribute("cx", x); ball.setAttribute("cy", yy - h * 6); ball.setAttribute("r", (1.6 + h * 2.2).toFixed(2)); shadow.setAttribute("cx", x); shadow.setAttribute("cy", yy + 1); shadow.setAttribute("rx", (2 - h * .6).toFixed(2)); }
@@ -156,13 +162,13 @@ function play() {
   cancelAnimationFrame(raf);
   const s = G.shots[current]; draw(s);
   const total = s.path.reduce((a, sg) => a + sg.t, 0);
-  if (reduce) { const l = s.path[s.path.length - 1]; place(l.to[0], l.to[1], 0); return; }
+  if (motionOff) { const l = s.path[s.path.length - 1]; place(l.to[0], l.to[1], 0); return; }
   trail.style.strokeDashoffset = 0;
-  let t0 = null;
+  let t0 = null, loops = 0;
   const step = (ts) => {
     if (t0 === null) t0 = ts;
     let e = (ts - t0) / 1000 * 0.9;
-    if (e > total + 0.9) { t0 = ts; e = 0; }
+    if (e > total + 0.9) { if (++loops >= 3) { const l = s.path[s.path.length - 1]; place(l.to[0], l.to[1], 0); return; } t0 = ts; e = 0; }
     let acc = 0, done = false;
     for (const sg of s.path) {
       if (e <= acc + sg.t) { const [x, yy, h] = seg(sg, (e - acc) / sg.t); place(x, yy, h); done = true; break; }
@@ -173,8 +179,10 @@ function play() {
   };
   raf = requestAnimationFrame(step);
 }
-function renderAll() { statics(); about(); levelOptions(); ladder(); quizForm(); score(); week(); pickedText(); shotBtns(); play(); }
+function renderAll() { statics(); setMotion(motionOff); about(); levelOptions(); ladder(); quizForm(); score(); week(); pickedText(); shotBtns(); play(); }
 document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("tv-lang", lang); } catch (e) {} renderAll(); }));
+$("#motion").addEventListener("click", () => { setMotion(!motionOff); play(); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; document.querySelectorAll(".family-credit[open], .dpick details[open], .nmore[open]").forEach((d) => { d.removeAttribute("open"); const s = d.querySelector("summary"); if (s) s.focus(); }); });
 renderAll();
 fetch("/version.json").then((r) => r.ok ? r.json() : null).then((v) => { if (v && v.version) $("#ver").textContent = v.version + (v.commit ? " · " + v.commit : ""); }).catch(() => {});
 })();

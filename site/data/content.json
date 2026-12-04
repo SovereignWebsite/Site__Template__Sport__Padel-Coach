@@ -385,8 +385,8 @@
    "pt": "A pancada por palavras"
   },
   "motion_note": {
-   "en": "Your device asks for less motion, so the ball is shown at rest. Read the shot in words below.",
-   "pt": "O seu dispositivo pede menos movimento, por isso a bola aparece parada. Leia a pancada por palavras abaixo."
+   "en": "Motion is paused, so the ball is shown at rest. Read the shot in words below.",
+   "pt": "O movimento está em pausa, por isso a bola aparece parada. Leia a pancada por palavras abaixo."
   },
   "design_choose": {
    "en": "Choose a design",
@@ -443,6 +443,34 @@
   "gh_title": {
    "en": "The site's source on GitHub",
    "pt": "O código do site no GitHub"
+  },
+  "notice_short": {
+   "en": "A fictional coach: every person, club and photo here is invented.",
+   "pt": "Um treinador fictício: todas as pessoas, o clube e as fotografias são inventados."
+  },
+  "notice_more_btn": {
+   "en": "More",
+   "pt": "Mais"
+  },
+  "motion_pause": {
+   "en": "Pause motion",
+   "pt": "Pausar movimento"
+  },
+  "motion_play": {
+   "en": "Play motion",
+   "pt": "Retomar movimento"
+  },
+  "ask_contact": {
+   "en": "How the coach could reach you (optional, demo only)",
+   "pt": "Como o treinador o poderia contactar (opcional, só demonstração)"
+  },
+  "prog_focus": {
+   "en": "What we work on",
+   "pt": "No que trabalhamos"
+  },
+  "design_current": {
+   "en": "Current",
+   "pt": "Atual"
   }
  },
  "philosophy": [
