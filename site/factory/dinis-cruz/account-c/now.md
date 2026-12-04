@@ -49,3 +49,6 @@ Selected level rung is a solid amber panel with ink text; headlines run to 22ch 
 
 ## 2026-12-04 Algarve Light layout (design 2) shipped for review
 Editorial: full-height photograph with the name large at bottom left (two lines, serif, italic surname); one centred reading column of 42rem; full-bleed photographs one per row with magazine captions under them; the court lab is a thin-ruled card on cream (no dark band) with ink labels; result card and footer on cream. Wide components (programmes, week, court lab) break out to 68rem. Also, for all pages from 600 px: the top notice is one short line (it now says the Portuguese is unchecked), the full text stays in More on phones and for screen readers; the bar is about 110 px on desktop (was 186).
+
+## 2026-12-04 Algarve Light review (design.c, v0.1.21), fixes
+Court-lab drawing now sits on cream with ink labels; only eyebrows and headings are centred (running text, chips and links are left in the 42rem column); hero tagline is 24 px at 1280 over a soft dark scrim at the lower left; the top-bar gap before the family menu is wider; the chooser stays on the second row on desktop (design.c's answer). Photos 3 and 4 do load on scroll at 1280 (checked: all four strip images complete with width).

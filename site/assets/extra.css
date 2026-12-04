@@ -109,4 +109,4 @@ footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
 /* From 600 px the notice shows in full and inline, so the short line and the More button are not needed */
 @media (min-width:600px){.nshort{display:inline;font-size:.875rem}.nmore,.nmore[open]{display:contents}.nmore .nbody{display:contents}.notice .wrap{gap:6px 14px}.nmore[open]{flex-basis:auto}.notice .dpick{margin-left:auto}}
 @media (min-width:600px){.nmore summary{display:none!important}.nmore .nbody>span:first-child{display:none}.nshort{flex:1 1 20rem}.notice .wrap{align-items:center;padding-block:8px}}
-@media (min-width:600px){.notice .wrap{padding-right:9rem}.family-credit{right:max(.75rem,calc((100vw - 1180px)/2 + .25rem))}}
+@media (min-width:600px){.notice .wrap{padding-right:11rem}.family-credit{right:max(.75rem,calc((100vw - 1180px)/2 + .25rem))}}

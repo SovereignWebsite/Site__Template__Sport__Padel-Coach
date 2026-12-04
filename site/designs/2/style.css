@@ -60,15 +60,17 @@ h2::first-line{font-style:italic}
 .hero-copy{grid-column:1!important;max-width:none}
 .hero h1{font-size:clamp(4.4rem,15vw,12rem);line-height:.84;overflow-wrap:normal;word-break:normal}
 .hero h1 span{display:block;margin-left:0}
-.hero::after{background:linear-gradient(180deg,rgba(40,22,8,.35) 0%,rgba(40,22,8,0) 30%,rgba(40,22,8,.35) 62%,rgba(40,22,8,.88) 100%)!important}
-.hero .lede{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.15;max-width:26ch}
+.hero::after{background:radial-gradient(ellipse 70% 60% at 12% 100%,rgba(30,16,6,.82) 0%,rgba(30,16,6,.5) 50%,rgba(30,16,6,0) 100%),linear-gradient(180deg,rgba(40,22,8,.3) 0%,rgba(40,22,8,0) 30%,rgba(40,22,8,.3) 62%,rgba(40,22,8,.8) 100%)!important}
+.hero .lede{font-family:var(--display);font-style:italic;font-size:clamp(1.5rem,2.8vw,2.4rem)!important;line-height:1.15;max-width:26ch;color:#fff}
 /* the reading column */
 main>section{padding-block:clamp(48px,8vw,104px)}
 main>section>.wrap{max-width:42rem}
 main>section .about{grid-template-columns:1fr;gap:36px}
 main>section .about>div:first-child{max-width:none}
 main>section :where(.eyebrow,h2){text-align:center}
-main>section .about>div:first-child,main>section .lab-head>div,main>section .day>div,main>section .week-head>div,main>section .finder>div:first-child{justify-items:center;text-align:center}
+main>section .about>div:first-child,main>section .lab-head>div,main>section .day>div,main>section .week-head>div,main>section .finder>div:first-child{justify-items:stretch;text-align:left}
+.facts{justify-content:flex-start}
+.chips{justify-content:flex-start}
 .about .bio{font-size:1.2rem}
 .lab-head,.day{grid-template-columns:1fr!important;justify-items:center}
 .lab-head>p,.day>p{text-align:left;max-width:40rem}
@@ -82,7 +84,7 @@ main>section.lab>.wrap,main>section:has(.progs)>.wrap,main>section:has(.week-hea
 .lab>.wrap{border:1px solid var(--ink);background:var(--panel);padding:clamp(20px,4vw,48px);border-radius:2px}
 .lab .eyebrow,.result .eyebrow,.path-h{color:var(--orange-ink)}
 .lab-head p,.shot-card p,.shot-path,.legend,.meter{color:var(--ink)}
-.court-frame{background:#173020;border-radius:2px}
+.court-frame{background:var(--panel);border:1px solid var(--line);border-radius:2px}
 #courtSvg text{fill:var(--ink)!important;opacity:1}
 #courtSvg g[font-size]{opacity:1!important}
 .legend circle[fill="#f1f6f4"]{fill:#fff;stroke:var(--ink);stroke-width:2}
@@ -105,3 +107,6 @@ main>section:has(.strip) .day{max-width:42rem;margin-inline:auto;padding-inline:
 /* footer: cream with a rule, not a dark band */
 footer{background:var(--panel);color:var(--ink);border-top:1px solid var(--ink)}
 footer .foot-links a,footer a{color:var(--ink)}
+.lab-head>div,.day>div{width:100%}
+main>section :is(.lab-head,.day,.week-head,.about,.finder)>div{grid-template-columns:minmax(0,1fr)}
+.lab-head .eyebrow,.day .eyebrow{max-width:none}
