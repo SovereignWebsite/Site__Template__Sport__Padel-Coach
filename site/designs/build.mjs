@@ -3,6 +3,7 @@
 // By design.c@SovereignWebsite.dinis. Each design is the live markup plus /designs/shared.css and its own style.css;
 // nothing here adds a word that is not in /data/content.json, except the design names in the picker.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { LAYOUTS } from './layouts.mjs';
 
 const ROOT = 'site';
 const ORIGIN = 'https://padel-coach.sport.template.sovereignweb.site';
@@ -45,6 +46,7 @@ for (const d of DESIGNS) {
   h = h.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
   h = h.replace('<link rel="stylesheet" href="/assets/extra.css">', `<link rel="stylesheet" href="/assets/extra.css">\n<link rel="stylesheet" href="/designs/shared.css">\n<link rel="stylesheet" href="/designs/${d.n}/style.css">`);
   h = h.replace(/<a class="dchoose dn"[\s\S]*?<\/a>/, picker(d.n));
+  if (LAYOUTS[d.n]) h = LAYOUTS[d.n](h);
   h = bilingual(h);
   mkdirSync(`${ROOT}/designs/${d.n}`, { recursive: true });
   writeFileSync(`${ROOT}/designs/${d.n}/index.html`, h);

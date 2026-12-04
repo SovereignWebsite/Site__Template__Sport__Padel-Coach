@@ -105,3 +105,7 @@ footer .foot-links a{display:inline-flex;align-items:center;min-height:44px}
  .family-credit summary::before{content:"SW" / "";font-size:.875rem;font-weight:600}
  .family-credit ul{right:-90px}
 }
+
+/* From 600 px the notice shows in full and inline, so the short line and the More button are not needed */
+@media (min-width:600px){.nshort{display:none}.nmore,.nmore[open]{display:contents}.nmore .nbody{display:contents}.notice .wrap{gap:6px 14px}.nmore[open]{flex-basis:auto}.notice .dpick{margin-left:auto}}
+@media (min-width:600px){.nmore summary{display:none!important}.nmore .nbody>span:first-child{flex:1 1 26rem}.notice .wrap{align-items:center;padding-block:8px}}

@@ -1,0 +1,24 @@
+// Per-design page structure, applied by build.mjs to the live markup. Words stay in /data/content.json (data-t keys);
+// nothing here adds a word. Keeper: padel-coach.c. Designs without an entry keep the live structure.
+
+// 3 Court Lines: the hero is the court seen from above. The photo sits in one service box, the name runs along the baseline.
+const COURT_LAND = '<svg class="cl-lines cl-land" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="200" height="100"/><line class="net" x1="100" y1="0" x2="100" y2="100"/><line x1="30.5" y1="0" x2="30.5" y2="100"/><line x1="169.5" y1="0" x2="169.5" y2="100"/><line x1="30.5" y1="50" x2="169.5" y2="50"/></svg>';
+const COURT_HALF = '<svg class="cl-lines cl-half" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect x="0" y="0" width="100" height="100"/><line class="net" x1="0" y1="0" x2="100" y2="0"/><line x1="0" y1="69.5" x2="100" y2="69.5"/><line x1="50" y1="0" x2="50" y2="69.5"/></svg>';
+
+function courtLines(h) {
+  const img = h.match(/<section class="hero"[\s\S]*?(<img [^>]*>)/)[1].replace(' fetchpriority="high"', ' fetchpriority="high"');
+  const hero = `<section class="hero cl-hero" data-t-label="name">
+  <div class="wrap cl-wrap">
+    <div class="cl-court">
+      ${COURT_LAND}${COURT_HALF}
+      <figure class="cl-photo">${img}</figure>
+      <div class="cl-copy"><p class="lede" data-t="tagline"></p><p class="where" data-t="where"></p></div>
+      <h1 class="cl-name">Tomás <span>Vilaréu</span></h1>
+    </div>
+    <div class="cta-row"><a class="btn btn-orange" href="#week" data-t="cta_week"></a><a class="btn btn-ghost" href="#level" data-t="cta_level"></a></div>
+  </div>
+</section>`;
+  return h.replace(/<section class="hero"[\s\S]*?<\/section>/, hero);
+}
+
+export const LAYOUTS = { 3: courtLines };

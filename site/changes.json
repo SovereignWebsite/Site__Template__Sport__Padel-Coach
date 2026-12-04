@@ -4,6 +4,11 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "commit": "3e63375",
+   "subject": "Designs: 16 px text floor, Club Poster bands as dividers and caption chips, picker in the phone notice row"
+  },
+  {
+   "date": "2026-12-04",
    "commit": "466b8a5",
    "subject": "Phone bar: one row with the chooser at the right, notice detail, motion and version one tap away"
   },
