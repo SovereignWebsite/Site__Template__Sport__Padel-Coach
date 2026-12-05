@@ -3,6 +3,11 @@
  "repository": "https://github.com/SovereignWebsite/Site__Template__Sport__Padel-Coach",
  "changes": [
   {
+   "date": "2026-12-05",
+   "commit": "9883fcb",
+   "subject": "Record c.maestro gen 5 session"
+  },
+  {
    "date": "2026-12-04",
    "commit": "04d4db1",
    "subject": "Record c.maestro gen 4 session"
